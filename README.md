@@ -1,272 +1,406 @@
-<div align="center">🤖 Google ADK — Agentic AI Playground
-Learn. Build. Experiment with Intelligent AI Agents.
-<p>
-  <img src="https://img.shields.io/badge/Python-3.x-3776AB?style=for-the-badge&logo=python&logoColor=white" />
-  <img src="https://img.shields.io/badge/Google_ADK-Agent_Framework-4285F4?style=for-the-badge&logo=google" />
-  <img src="https://img.shields.io/badge/Gemini-LLM-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white" />
-  <img src="https://img.shields.io/badge/MCP-Tool_Integration-orange?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/Agentic_AI-Hands--On-16A34A?style=for-the-badge" />
-</p>A practical collection of projects exploring Google's Agent Development Kit (ADK), tool calling, MCP integrations, coding agents, structured outputs, and stateful agent workflows.
+<div align="center">
 
-Explore Projects · Getting Started · Run Agents · Connect
-</div>✨ About the Repository
-This repository is my hands-on journey into Agentic AI development with Google's Agent Development Kit (ADK).
+# Google ADK — Agentic AI Projects
 
-The goal is to understand how to move beyond a basic LLM chat interface and build agents that can use tools, retrieve information, execute code, interact with external services, and manage multi-turn conversations.
+**A hands-on collection of AI agents built while learning Google's Agent Development Kit.**
 
-The projects are organized as independent experiments. Each folder focuses on a specific ADK capability, progressing from foundational agents to tool-enabled and MCP-connected workflows.
-What you'll find here
-- Gemini-powered conversational agents
-- Built-in Google Search and third-party search tools
-- Custom Python function tools
-- Python code execution
-- Multi-tool selection and orchestration
-- Filesystem and GitHub integrations through MCP
-- AI-assisted coding workflows with approval checks
-- Schema-guided structured outputs with Pydantic
-- Runner-based execution and session-management experiments
-🗺️ Project Roadmap
-#	Project	What it explores
-01	Basic Gemini Agent — mayank_negi/	First ADK agent, Gemini configuration, instructions
-02	Google Search Agent — search_file/	Built-in search and grounded responses
-03	Tavily Search Agent — tavily_search_agent/	Tavily, LangChain and external search
-04	World Clock Agent — world_clock_agent/	Custom Python tools, datetime and timezones
-05	Code Execution Agent — code_execution_agent/	Python generation and ADK code execution
-06	Combined Multi-Tool Agent — combined_tool_agent/	Selecting and coordinating multiple tools
-07	GitHub Publisher MCP Agent — mcp_agent/	Filesystem and GitHub MCP servers
-08	AI Coding Agent — coding_agent/	Filesystem, shell, GitHub and approval workflows
-09	Structured Output Agent — structured_output/	Pydantic schemas and validated extraction
-10	Runner Chatbot Demo — runner_chatbot_demo/	Programmatic agent execution
-11	Session Runner Demo — session_runner_demo/	Sessions, runners and conversational state
+[![Python](https://img.shields.io/badge/Python-3.x-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Google ADK](https://img.shields.io/badge/Google-ADK-4285F4?logo=google&logoColor=white)](https://google.github.io/adk-docs/)
+[![Gemini](https://img.shields.io/badge/LLM-Gemini-8E75B2?logo=googlegemini&logoColor=white)](https://ai.google.dev/)
+[![MCP](https://img.shields.io/badge/Integration-MCP-222222)](https://modelcontextprotocol.io/)
+[![License](https://img.shields.io/badge/Status-Learning%20%26%20Experimentation-orange)](#)
 
+[Projects](#-projects) · [Architecture](#-how-it-works) · [Getting Started](#-getting-started) · [Learning Roadmap](#-learning-roadmap)
 
-🚀 Project Highlights
+</div>
+
+---
+
+## About
+
+This repository is my practical learning space for **Agentic AI development with Google's Agent Development Kit (ADK)**.
+
+Instead of building only basic LLM chat applications, I am exploring how AI agents can use tools, retrieve information, execute code, connect to external services, produce structured data, and maintain conversation state.
+
+Each project focuses on a specific concept and is kept in its own directory so it can be explored independently.
+
+## What I'm exploring
+
+- Building Gemini-powered agents with Google ADK
+- Giving agents tools through function calling
+- Connecting agents to Google Search and Tavily
+- Executing Python code through an agent workflow
+- Combining multiple tools in one agent
+- Connecting external tools through the Model Context Protocol (MCP)
+- Building coding workflows with human approval checks
+- Generating structured, schema-validated output with Pydantic
+- Running agents programmatically and working with sessions
+
+---
+
+## Projects
+
+The repository currently contains 11 learning projects, moving from basic agents to more capable tool-connected workflows.
+
+| # | Project | Directory | Main concept |
+|---:|---|---|---|
+| 01 | Basic Gemini Agent | `mayank_negi/` | First ADK agent and model instructions |
+| 02 | Google Search Agent | `search_file/` | Built-in Google Search tool |
+| 03 | Tavily Search Agent | `tavily_search_agent/` | External search integration |
+| 04 | World Clock Agent | `world_clock_agent/` | Custom Python function tools |
+| 05 | Code Execution Agent | `code_execution_agent/` | Python code execution |
+| 06 | Combined Multi-Tool Agent | `combined_tool_agent/` | Using multiple tools in one agent |
+| 07 | MCP Agent | `mcp_agent/` | Filesystem and GitHub MCP integrations |
+| 08 | AI Coding Agent | `coding_agent/` | Workspace tools and approval checks |
+| 09 | Structured Output Agent | `structured_output/` | Pydantic schemas and validated output |
+| 10 | Runner Chatbot Demo | `runner_chatbot_demo/` | Programmatic agent execution |
+| 11 | Session Runner Demo | `session_runner_demo/` | Sessions and multi-turn conversations |
+
+### Project details
+
 <details>
-<summary><strong>01 · Basic Gemini Agent</strong></summary>Directory: mayank_negi/
+<summary><strong>01 · Basic Gemini Agent</strong></summary>
 
-A foundational conversational agent built with Google ADK and Gemini.
-- Accepts natural-language questions.
-- Uses model instructions to guide responses.
-- Demonstrates agent configuration and basic LLM interaction.
-Concepts: Agent initialization, model configuration, instructions, names and descriptions.
-</details><details>
+**Directory:** `mayank_negi/`
+
+My starting point with Google ADK: a simple conversational agent powered by Gemini.
+
+**What it demonstrates**
+- Creating and configuring an ADK agent
+- Writing instructions for an agent
+- Sending a user request to a language model
+
+</details>
+
+<details>
 <summary><strong>02 · Google Search Agent</strong></summary>
-Directory: search_file/
 
-An agent that can use Google's built-in Search capability to retrieve information from the web.
-- Accepts user queries.
-- Uses search for questions that need external information.
-- Incorporates retrieved information into its response.
-Concepts: Built-in tools, tool calling, search-grounded responses.
-</details><details>
+**Directory:** `search_file/`
+
+An agent that can use Google's built-in Search capability when a question needs external information.
+
+**What it demonstrates**
+- Built-in tools
+- Tool selection and invocation
+- Search-grounded responses
+
+</details>
+
+<details>
 <summary><strong>03 · Tavily Search Agent</strong></summary>
-Directory: tavily_search_agent/
 
-Explores connecting Tavily Search to an ADK agent through LangChain integration.
-- Performs web searches with Tavily.
-- Retrieves external search results.
-- Makes a third-party tool available to the agent.
-Concepts: LangchainTool, LangChain interoperability, external APIs.
-</details><details>
+**Directory:** `tavily_search_agent/`
+
+An experiment in connecting Tavily Search to an ADK agent through LangChain integration.
+
+**What it demonstrates**
+- Third-party search tools
+- LangChain tool interoperability
+- External API configuration
+
+</details>
+
+<details>
 <summary><strong>04 · World Clock Agent</strong></summary>
-Directory: world_clock_agent/
 
-Uses a custom Python function to retrieve timezone-aware date and time information.
-- Works with IANA timezone identifiers.
-- Returns local date, time and weekday.
-- Handles invalid timezone names.
-Concepts: Function tools, arguments and return values, datetime, zoneinfo, exception handling.
-</details><details>
+**Directory:** `world_clock_agent/`
+
+An agent that uses a custom Python function to retrieve date and time information for a requested timezone.
+
+**What it demonstrates**
+- Custom function tools
+- Timezone handling with `datetime` and `zoneinfo`
+- Tool arguments and return values
+- Basic input error handling
+
+</details>
+
+<details>
 <summary><strong>05 · Code Execution Agent</strong></summary>
-Directory: code_execution_agent/
 
-Explores ADK's BuiltInCodeExecutor for tasks that benefit from Python execution.
-- Interprets a calculation or programming request.
-- Generates code when execution is useful.
-- Uses execution results to formulate a response.
-Concepts: Code generation, code execution, tool-assisted reasoning.
-</details><details>
+**Directory:** `code_execution_agent/`
+
+An experiment with ADK's built-in code execution capability for tasks that benefit from running Python.
+
+**What it demonstrates**
+- Code generation
+- Code execution
+- Using execution results in an agent response
+
+</details>
+
+<details>
 <summary><strong>06 · Combined Multi-Tool Agent</strong></summary>
-Directory: combined_tool_agent/
 
-Combines several capabilities in one agent so it can select an appropriate tool for a request.
-Tool	Purpose
-Google Search	Web information retrieval
-Tavily Search	External web research
-Custom time function	Timezone information
-Built-in code executor	Python execution
+**Directory:** `combined_tool_agent/`
 
+An agent configured with multiple capabilities and able to choose an appropriate tool for a request.
 
-Concepts: Tool selection, orchestration, custom and built-in tools.
-</details><details>
-<summary><strong>07 · GitHub Publisher MCP Agent</strong></summary>
-Directory: mcp_agent/
+**Tools explored**
+- Google Search
+- Tavily Search
+- Custom world-clock function
+- Built-in code executor
 
-Explores the Model Context Protocol (MCP) by connecting ADK to filesystem and GitHub tool servers.
-- Filesystem MCP server for operations in a configured local directory.
-- GitHub MCP endpoint for GitHub-related operations.
-- Uses ADK's MCP integration to expose server tools to the agent.
-Concepts: MCP client-server architecture, McpToolset, stdio, Streamable HTTP and authentication.
-</details><details>
+**What it demonstrates:** Tool selection and combining built-in and custom tools in one agent.
+
+</details>
+
+<details>
+<summary><strong>07 · MCP Agent</strong></summary>
+
+**Directory:** `mcp_agent/`
+
+An experiment connecting Google ADK to external tools through the Model Context Protocol.
+
+**Integrations explored**
+- Filesystem MCP server
+- GitHub MCP server
+
+**What it demonstrates**
+- MCP client-server concepts
+- Connecting toolsets to an ADK agent
+- Configuring local and remote MCP services
+
+</details>
+
+<details>
 <summary><strong>08 · AI Coding Agent</strong></summary>
-Directory: coding_agent/
 
-A coding assistant experiment that connects an agent to a development workspace.
-- Inspects and edits workspace files.
-- Executes development commands through a shell MCP server.
-- Runs tests and works with development processes.
-- Supports GitHub integration when configured.
-- Uses confirmation checks for selected sensitive operations.
-Concepts: Coding agents, filesystem and shell tools, human-in-the-loop approvals, development workflows.
-</details><details>
+**Directory:** `coding_agent/`
+
+A coding assistant experiment connected to a development workspace.
+
+**What it explores**
+- Reading and editing workspace files
+- Running development commands through tools
+- Working with GitHub integration when configured
+- Adding human confirmation for selected sensitive operations
+
+</details>
+
+<details>
 <summary><strong>09 · Structured Output Agent</strong></summary>
-Directory: structured_output/
 
-Extracts information from natural-language messages into a predefined Pydantic schema.
+**Directory:** `structured_output/`
 
-Example fields include:
-- Name
-- Email
-- Course interests
-- Budget in INR
-Concepts: Pydantic BaseModel, type hints, Literal, schema validation, ADK output_schema and output_key.
-</details><details>
+An agent experiment that extracts information from natural-language input into a predefined Pydantic schema.
+
+Example fields include a person's name, email, course interests, and budget.
+
+**What it demonstrates**
+- Pydantic models
+- Type hints and schema definitions
+- Structured agent output
+- Validation of extracted information
+
+</details>
+
+<details>
 <summary><strong>10 · Runner Chatbot Demo</strong></summary>
-Directory: runner_chatbot_demo/
 
-A learning project focused on running an ADK agent programmatically.
+**Directory:** `runner_chatbot_demo/`
 
-Learning areas: Runner initialization, sending messages, processing events and receiving agent responses.
-</details><details>
+A programmatic example focused on executing an ADK agent using a runner.
+
+**What it explores**
+- Runner initialization
+- Sending user messages
+- Processing agent events
+- Receiving agent responses
+
+</details>
+
+<details>
 <summary><strong>11 · Session Runner Demo</strong></summary>
-Directory: session_runner_demo/
 
-A learning project focused on how ADK sessions and runners support multi-turn interactions.
+**Directory:** `session_runner_demo/`
 
-Learning areas: Session creation, user and session IDs, conversation history, state and agent events.
-</details>🏗️ How the Agent Workflows Fit Together
-Tool-enabled agent
-An agent can decide whether a request needs an external tool, use that tool, and incorporate the result into its response.
+A learning example focused on sessions and multi-turn interactions.
+
+**What it explores**
+- Creating sessions
+- User and session identifiers
+- Conversation history and state
+- Runner events across turns
+
+</details>
+
+---
+
+## How it works
+
+A tool-enabled agent can receive a request, decide whether a tool is useful, call it, and use the result to prepare a response.
+
 ```mermaid
 flowchart TD
-    A[User Request] --> B[ADK Agent]
-    B --> C[Gemini]
-    C --> D{Select a Tool}
-    D --> E[Google Search]
-    D --> F[Tavily Search]
-    D --> G[Python Function]
-    D --> H[Code Executor]
-    E --> I[Tool Result]
-    F --> I
-    G --> I
-    H --> I
-    I --> C
-    C --> J[Final Response]
+    A[User request] --> B[ADK agent]
+    B --> C[Gemini model]
+    C --> D{Tool needed?}
+    D -->|Yes| E[Selected tool]
+    D -->|No| F[Generate response]
+    E --> G[Tool result]
+    G --> C
+    C --> F
+    F --> H[Final answer]
 ```
-MCP-connected agent
-MCP provides a standardized way for an agent to discover and use tools exposed by external servers.
+
+### MCP integration
+
+MCP provides a standard way for an AI application to connect to tools exposed by external servers.
+
 ```mermaid
-flowchart TD
-    A[User Request] --> B[Google ADK Agent]
-    B --> C[Gemini]
-    C --> D[McpToolset]
-    D --> E[Filesystem MCP]
-    D --> F[GitHub MCP]
-    E --> G[Workspace Files]
-    F --> H[GitHub Services]
-    G --> I[Tool Results]
-    H --> I
-    I --> C
-    C --> J[Agent Response]
+flowchart LR
+    A[ADK agent] <--> B[MCP toolset]
+    B <--> C[Filesystem server]
+    B <--> D[GitHub server]
+    C <--> E[Workspace files]
+    D <--> F[GitHub]
 ```
-Stateful interaction
-The runner and session service help manage the context of interactions across turns.
+
+### Stateful conversations
+
+The runner and session service help manage the flow of messages and conversation context.
+
 ```mermaid
 flowchart TD
-    A[User Message] --> B[Runner]
-    B --> C[Session Service]
+    A[User message] --> B[Runner]
+    B --> C[Session service]
     C --> D[Agent]
-    D --> E[Model and Tools]
-    E --> F[Response and Events]
-    F --> G[Session History]
-    G --> H[Next User Message]
-    H --> B
+    D --> E[Model and tools]
+    E --> F[Response and events]
+    F --> C
+    C --> G[Next turn]
+    G --> B
 ```
-🧰 Technology Stack
-Technology	Role in this repository
-Python	Primary programming language
-Google ADK	Agent development and orchestration
-Gemini	LLM powering the agents
-Google Search	Built-in web search capability
-Tavily	External search integration
-LangChain	Third-party tool integration
-Pydantic	Structured data and validation
-MCP	Standardized tool connectivity
-McpToolset	Connecting MCP servers to ADK
-Node.js / npx	Running the local filesystem MCP server
-Git & GitHub	Version control and code hosting
 
+---
 
-⚙️ Getting Started
-Prerequisites
-Install the tools required by the projects you want to run:
-- Python (use a version supported by your installed Google ADK release)
-- Git
-- Node.js and npm (for the local filesystem MCP integration)
-- Google AI Studio API key
-- Tavily API key (for Tavily-based agents)
-- GitHub token (for GitHub MCP integrations)
-Verify your installations:
+## Technology stack
+
+| Technology | How it is used |
+|---|---|
+| Python | Main programming language |
+| Google ADK | Agent creation and orchestration |
+| Gemini | Language model |
+| Google Search | Web search capability |
+| Tavily | External search integration |
+| LangChain | Tool integration |
+| Pydantic | Structured data and validation |
+| MCP | Standardized connection to external tools |
+| Git and GitHub | Version control and source hosting |
+
+---
+
+## Getting started
+
+### Prerequisites
+
+Install the tools needed for the projects you want to run:
+
+- Python version supported by your installed Google ADK release
+- [uv](https://docs.astral.sh/uv/) or pip
+- [Git](https://git-scm.com/)
+- [Node.js](https://nodejs.org/) and npm for the local filesystem MCP integration
+- A Google AI Studio API key
+- A Tavily API key for the Tavily project
+- A GitHub token for projects that use GitHub MCP
+
+Check your installations:
+
+```bash
 python --version
+uv --version
 git --version
 node --version
 npm --version
-1. Clone the repository
+```
+
+### 1. Clone the repository
+
+```bash
 git clone https://github.com/mayanknegi22/Google-adk.git
 cd Google-adk
-2. Create and activate a virtual environment
-Windows PowerShell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-If script execution is blocked in the current PowerShell session:
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-.\.venv\Scripts\Activate.ps1
-Linux / macOS
-python -m venv .venv
-source .venv/bin/activate
-3. Install dependencies
-Install Google ADK:
-pip install google-adk
-For projects using MCP:
-pip install "google-adk[mcp]"
-For the Tavily integration and environment-variable loading:
-pip install -U langchain-tavily python-dotenv
-Some folders may require additional project-specific packages. Check the files inside the relevant folder before running that agent.
-🔐 Environment Variables
-Create the appropriate .env file for the agent you want to run. Variable names can differ between projects.
+```
 
-Gemini
+### 2. Create a virtual environment
+
+Using `uv`:
+
+```bash
+uv venv
+```
+
+Activate it on Windows PowerShell:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+Activate it on macOS or Linux:
+
+```bash
+source .venv/bin/activate
+```
+
+### 3. Install Google ADK
+
+```bash
+uv pip install google-adk
+```
+
+For projects that use MCP support:
+
+```bash
+uv pip install "google-adk[mcp]"
+```
+
+The Tavily project may also need its integration dependencies:
+
+```bash
+uv pip install langchain-tavily python-dotenv
+```
+
+> **Note:** Dependencies can differ between project folders. Check the files in the selected directory and install any additional packages listed there before running it.
+
+### 4. Configure API keys
+
+Create a `.env` file in the relevant project directory, if that project loads environment variables from one.
+
+Example variables:
+
+```env
 GOOGLE_GENAI_USE_VERTEXAI=FALSE
 GOOGLE_API_KEY=your_google_api_key
-Tavily
-TAVILY_API_KEY=your_tavily_api_key
-GitHub MCP agent
-GITHUB_TOKEN=your_github_token
-Coding agent
-WORKSPACE_DIR=workspace
-GITHUB_PAT=your_github_personal_access_token
-Useful links:
-- Google AI Studio API keys
-- Tavily
-- GitHub Personal Access Tokens
-Security: Never commit API keys, personal access tokens, or real .env files. Keep filesystem access restricted to the intended workspace and review shell commands and code-execution permissions carefully.
 
-▶️ Running the Agents
-From the repository root, activate your virtual environment and start the ADK web interface:
+TAVILY_API_KEY=your_tavily_api_key
+
+GITHUB_TOKEN=your_github_token
+```
+
+Only add the variables required by the project you are running. Some projects may use different variable names or configuration methods; check their source code.
+
+**Security:** Never commit real API keys, access tokens, or `.env` files. Keep secrets in environment variables and ensure `.env` is included in `.gitignore`.
+
+---
+
+## Run an agent
+
+From the repository root, with your virtual environment activated and dependencies configured, start the ADK web interface:
+
+```bash
 adk web
-To run an individual agent:
+```
+
+To run an individual agent from the terminal:
+
+```bash
 adk run mayank_negi
-Other agent folders:
+```
+
+Other agent directories:
+
+```bash
 adk run search_file
 adk run tavily_search_agent
 adk run world_clock_agent
@@ -275,52 +409,75 @@ adk run combined_tool_agent
 adk run mcp_agent
 adk run coding_agent
 adk run structured_output
-The runner_chatbot_demo and session_runner_demo folders are programmatic learning examples; follow the entry point and setup provided inside each folder.
+```
 
-Make sure the required environment variables and project-specific dependencies are configured before starting an agent.
-🧠 Key Concepts
-Concept	What it means
-Agent	An LLM-powered system guided by instructions
-Tool calling	Allowing an agent to invoke functions and external capabilities
-Orchestration	Coordinating tools and agent workflows
-MCP	A standard protocol for connecting AI applications to tools
-Runner	Executes an agent and manages its interaction flow
-Session	Holds conversation context for an interaction
-Events	Represent steps and outputs during agent execution
-Structured output	Produces data that follows a defined schema
-Human-in-the-loop	Adds human confirmation to selected actions
+The `runner_chatbot_demo/` and `session_runner_demo/` directories are programmatic examples. Run their Python entry-point files as documented in those folders.
 
+> Some agents require external services, additional dependencies, or MCP servers to be configured before they can run.
 
-🛣️ Future Learning Roadmap
-This is an evolving hands-on learning repository. Areas I plan to explore further:
-- [ ] Sequential, parallel and loop agent workflows
+---
+
+## Key concepts
+
+| Concept | Meaning |
+|---|---|
+| Agent | An LLM-powered component configured with instructions and tools |
+| Tool calling | Allowing an agent to invoke a function or external capability |
+| Orchestration | Coordinating an agent's steps and tools |
+| MCP | A protocol for connecting AI applications to external tools |
+| Runner | Executes an agent and manages its interaction flow |
+| Session | Stores context associated with a conversation |
+| Events | Represent activity and outputs during agent execution |
+| Structured output | Data returned in a defined schema |
+| Human-in-the-loop | Human review or approval within a workflow |
+
+---
+
+## Learning roadmap
+
+This repository is a work in progress. These are areas I plan to explore next:
+
+- [ ] Sequential, parallel, and loop agents
 - [ ] Multi-agent collaboration and delegation
 - [ ] Persistent sessions and memory
 - [ ] More MCP server integrations
 - [ ] RAG-powered agents
 - [ ] Agent evaluation and testing
 - [ ] Observability and tracing
-- [ ] API development and deployment
+- [ ] FastAPI integration and deployment
 - [ ] Docker and cloud deployment
-- [ ] Production-oriented agent patterns
-📚 Learning Resources
-- Google ADK Documentation
-- Google ADK Python Repository
-- Model Context Protocol
-- MCP Servers
-- Google AI Studio
-- LangChain Documentation
-- Tavily Documentation
-- Pydantic Documentation
-👨‍💻 About the Developer
-<div align="center">Mayank Negi
-MCA Graduate · Aspiring AI Engineer · Generative AI & Agentic AI
+- [ ] Production-oriented agent design
 
-I enjoy learning by building practical AI applications and exploring how LLMs, tools, retrieval systems and agent workflows can solve real-world problems.
+---
 
+## Useful resources
 
-</div><div align="center">⭐ If you find this repository useful, consider giving it a star!
-Build · Experiment · Learn · Improve
+- [Google ADK Documentation](https://google.github.io/adk-docs/)
+- [Google ADK Python Repository](https://github.com/google/adk-python)
+- [Google AI Studio](https://aistudio.google.com/)
+- [Model Context Protocol](https://modelcontextprotocol.io/)
+- [MCP Servers](https://github.com/modelcontextprotocol/servers)
+- [LangChain Documentation](https://python.langchain.com/docs/)
+- [Tavily Documentation](https://docs.tavily.com/)
+- [Pydantic Documentation](https://docs.pydantic.dev/)
 
-Exploring Agentic AI, one project at a time.
+---
+
+## About me
+
+**Mayank Negi**  
+MCA Graduate · Aspiring AI Engineer · Generative AI and Agentic AI
+
+I enjoy learning by building practical AI applications and exploring how LLMs, tools, retrieval systems, and agent workflows can solve real-world problems.
+
+- GitHub: [@mayanknegi22](https://github.com/mayanknegi22)
+
+---
+
+<div align="center">
+
+**Learning by building. Improving with every experiment.**
+
+If you find this repository useful, feel free to ⭐ the project.
+
 </div>
