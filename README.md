@@ -471,6 +471,7 @@ MCA Graduate · Aspiring AI Engineer · Generative AI and Agentic AI
 I enjoy learning by building practical AI applications and exploring how LLMs, tools, retrieval systems, and agent workflows can solve real-world problems.
 
 - GitHub: [@mayanknegi22](https://github.com/mayanknegi22)
+- gmail: mayanknegi1306@gmail.com
 
 ---
 
