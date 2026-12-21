@@ -1,18 +1,25 @@
 
-from google.adk import Workflow
-from google.adk.workflow import START 
+from google.adk import Workflow, Event
+from google.adk.workflow import START
 
 
 def double(node_input: str) -> int:
-    return int(node_input) * 2
+    result = int(node_input) * 2
+    return result
 
 
 def add_ten(node_input: int) -> int:
-    return node_input + 10
+    result = node_input + 10
+    return result
 
 
-def square(node_input: int) -> int:
-    return node_input ** 2
+def square(node_input: int) -> Event:
+    result = node_input ** 2
+
+    return Event(
+        output=result,
+        message=f"Final result: {result}"
+    )
 
 
 root_agent = Workflow(
