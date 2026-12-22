@@ -1,14 +1,14 @@
-<div align="center">
+ <div align="center">
 
 # Google ADK — Agentic AI Projects
 
-**A hands-on collection of AI agents built while learning Google's Agent Development Kit.**
+**A hands-on collection of AI agents and workflows built while learning Google's Agent Development Kit.**
 
 [![Python](https://img.shields.io/badge/Python-3.x-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Google ADK](https://img.shields.io/badge/Google-ADK-4285F4?logo=google&logoColor=white)](https://google.github.io/adk-docs/)
 [![Gemini](https://img.shields.io/badge/LLM-Gemini-8E75B2?logo=googlegemini&logoColor=white)](https://ai.google.dev/)
 [![MCP](https://img.shields.io/badge/Integration-MCP-222222)](https://modelcontextprotocol.io/)
-[![License](https://img.shields.io/badge/Status-Learning%20%26%20Experimentation-orange)](#)
+[![Status](https://img.shields.io/badge/Status-Learning%20%26%20Experimentation-orange)](#)
 
 [Projects](#-projects) · [Architecture](#-how-it-works) · [Getting Started](#-getting-started) · [Learning Roadmap](#-learning-roadmap)
 
@@ -20,7 +20,7 @@
 
 This repository is my practical learning space for **Agentic AI development with Google's Agent Development Kit (ADK)**.
 
-Instead of building only basic LLM chat applications, I am exploring how AI agents can use tools, retrieve information, execute code, connect to external services, produce structured data, and maintain conversation state.
+Instead of building only basic LLM chat applications, I am exploring how AI agents can use tools, retrieve information, execute code, connect to external services, produce structured data, manage conversation state, and coordinate multi-step workflows.
 
 Each project focuses on a specific concept and is kept in its own directory so it can be explored independently.
 
@@ -34,13 +34,16 @@ Each project focuses on a specific concept and is kept in its own directory so i
 - Connecting external tools through the Model Context Protocol (MCP)
 - Building coding workflows with human approval checks
 - Generating structured, schema-validated output with Pydantic
+- Managing user, session, and application state
+- Building sequential workflows using workflow nodes
 - Running agents programmatically and working with sessions
+- Creating practical AI applications such as a cafe ordering assistant
 
 ---
 
 ## Projects
 
-The repository currently contains 11 learning projects, moving from basic agents to more capable tool-connected workflows.
+The repository currently contains **13 learning projects and experiments**, moving from basic agents to tool-connected agents, stateful applications, and workflow-based execution.
 
 | # | Project | Directory | Main concept |
 |---:|---|---|---|
@@ -55,6 +58,8 @@ The repository currently contains 11 learning projects, moving from basic agents
 | 09 | Structured Output Agent | `structured_output/` | Pydantic schemas and validated output |
 | 10 | Runner Chatbot Demo | `runner_chatbot_demo/` | Programmatic agent execution |
 | 11 | Session Runner Demo | `session_runner_demo/` | Sessions and multi-turn conversations |
+| 12 | Cafe Ordering Agent | `cafe_agent/` | Stateful ordering and custom tools |
+| 13 | Sequential Math Workflow | `graph_workflows/maths_workflow/` | Workflow nodes and sequential execution |
 
 ### Project details
 
@@ -142,7 +147,10 @@ An agent configured with multiple capabilities and able to choose an appropriate
 - Custom world-clock function
 - Built-in code executor
 
-**What it demonstrates:** Tool selection and combining built-in and custom tools in one agent.
+**What it demonstrates**
+- Tool selection
+- Combining built-in and custom tools in one agent
+- Using different capabilities within one agent
 
 </details>
 
@@ -226,6 +234,86 @@ A learning example focused on sessions and multi-turn interactions.
 
 </details>
 
+<details>
+<summary><strong>12 · Cafe Ordering Agent</strong></summary>
+
+**Directory:** `cafe_agent/`
+
+A practical cafe ordering assistant built with Google ADK. The agent can interact with customers, remember their preferences, manage their current order, and provide information about the cafe's special.
+
+**Tools implemented**
+- `save_preference` — saves the customer's name and dietary preference.
+- `add_to_order` — adds a menu item to the current order and calculates the total.
+- `get_todays_special` — retrieves the cafe's daily special and initializes it when needed.
+
+**What it demonstrates**
+- Custom Python function tools
+- Using `ToolContext` to access agent state
+- User-scoped state for customer information
+- Session-scoped state for the current order
+- Application-scoped state for shared cafe information
+- Reading state through agent instructions
+- Validating menu items and calculating order totals
+- Using a single menu definition as the source of truth
+
+**State scopes explored**
+
+| State scope | Example | Purpose |
+|---|---|---|
+| User | `user:name`, `user:diet` | Customer information and preferences |
+| Session | `order` | Items in the current conversation's order |
+| Application | `app:todays_special` | Shared cafe special |
+
+The agent also follows the customer's dietary preference and avoids suggesting non-vegetarian items to a vegetarian customer.
+
+</details>
+
+<details>
+<summary><strong>13 · Sequential Math Workflow</strong></summary>
+
+**Directory:** `graph_workflows/maths_workflow/`
+
+A simple mathematical workflow that demonstrates how multiple functions can be connected and executed in a defined sequence.
+
+**Workflow steps**
+1. `double` — converts the input to an integer and multiplies it by 2.
+2. `add_ten` — adds 10 to the previous result.
+3. `square` — squares the result and returns an ADK `Event` containing the final output.
+
+**What it demonstrates**
+- Creating a workflow using Google ADK
+- Defining workflow nodes using Python functions
+- Connecting nodes through workflow edges
+- Using `START` to define the beginning of the workflow
+- Passing the output of one node to the next
+- Returning an `Event` with the final result
+
+**Workflow sequence**
+
+```mermaid
+flowchart TD
+    A[Start] --> B[Input number]
+    B --> C[Double the number]
+    C --> D[Add 10]
+    D --> E[Square the result]
+    E --> F[Return final Event]
+```
+
+**Example**
+
+For an input of `5`:
+
+```text
+Input:       5
+Double:      5 × 2 = 10
+Add 10:      10 + 10 = 20
+Square:      20 × 20 = 400
+
+Final result: 400
+```
+
+</details>
+
 ---
 
 ## How it works
@@ -274,6 +362,18 @@ flowchart TD
     G --> B
 ```
 
+### Workflow execution
+
+A workflow can connect multiple functions so that the output from one step becomes the input to the next step.
+
+```mermaid
+flowchart TD
+    A[Workflow starts] --> B[First function]
+    B --> C[Second function]
+    C --> D[Third function]
+    D --> E[Final output]
+```
+
 ---
 
 ## Technology stack
@@ -288,6 +388,9 @@ flowchart TD
 | LangChain | Tool integration |
 | Pydantic | Structured data and validation |
 | MCP | Standardized connection to external tools |
+| Python `datetime` and `zoneinfo` | Time and timezone handling |
+| ADK `ToolContext` | Accessing and managing agent state |
+| ADK Workflows | Connecting functions in sequential execution |
 | Git and GitHub | Version control and source hosting |
 
 ---
@@ -409,9 +512,12 @@ adk run combined_tool_agent
 adk run mcp_agent
 adk run coding_agent
 adk run structured_output
+adk run cafe_agent
 ```
 
 The `runner_chatbot_demo/` and `session_runner_demo/` directories are programmatic examples. Run their Python entry-point files as documented in those folders.
+
+The `graph_workflows/maths_workflow/` directory contains a workflow experiment. Check its source and the installed ADK workflow support when running it.
 
 > Some agents require external services, additional dependencies, or MCP servers to be configured before they can run.
 
@@ -430,6 +536,13 @@ The `runner_chatbot_demo/` and `session_runner_demo/` directories are programmat
 | Events | Represent activity and outputs during agent execution |
 | Structured output | Data returned in a defined schema |
 | Human-in-the-loop | Human review or approval within a workflow |
+| Function tool | A Python function exposed for an agent to call |
+| State | Information stored and accessed during agent execution |
+| User state | Information associated with a particular user |
+| Session state | Information associated with a conversation session |
+| Application state | Shared information available at the application level |
+| Workflow | A sequence of connected execution steps |
+| Workflow node | An individual function or step in a workflow |
 
 ---
 
@@ -471,7 +584,6 @@ MCA Graduate · Aspiring AI Engineer · Generative AI and Agentic AI
 I enjoy learning by building practical AI applications and exploring how LLMs, tools, retrieval systems, and agent workflows can solve real-world problems.
 
 - GitHub: [@mayanknegi22](https://github.com/mayanknegi22)
-- gmail: mayanknegi1306@gmail.com
 
 ---
 
